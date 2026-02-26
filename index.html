@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Types Interactive Cards</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .perspective {
+            perspective: 1000px;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+        .card-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .card-back {
+            transform: rotateY(180deg);
+        }
+        /* Ensure all card containers have uniform height */
+        .uniform-card-height {
+            height: 320px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen p-4 md:p-8 font-sans">
+    <header class="max-w-6xl mx-auto text-center mb-12">
+        <h1 class="text-4xl font-extrabold text-gray-900 mb-2">Artificial Intelligence: Interactive Cards</h1>
+        <p class="text-lg text-gray-600">Click a card to flip it and explore examples and tools.</p>
+    </header>
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Section: By Capability -->
+        <h2 class="text-2xl font-bold text-blue-900 mb-6 border-b-4 border-blue-500 pb-2">Category 1: By Capability</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <!-- Card 1: Narrow AI -->
+            <div class="perspective uniform-card-height">
+                <div class="card-inner" onclick="this.classList.toggle('flipped')">
+                    <div class="card-front bg-blue-600 text-white">
+                        <span class="text-6xl mb-4">🎯</span>
+                        <h3 class="text-2xl font-bold">Narrow AI (ANI)</h3>
+                        <p class="text-sm opacity-90 mt-4 px-2">Specialized in one specific task. It cannot perform beyond its defined scope.</p>
+                    </div>
+                    <div class="card-back bg-blue-800 text-white">
+                        <h4 class="text-xl font-bold mb-4">Examples & Tools</h4>
+                        <ul class="text-base text-left list-disc list-inside space-y-2">
+                            <li>Virtual Assistants (Siri)</li>
+                            <li>Email Spam Filters</li>
+                            <li>Facial Recognition</li>
+                            <li>Netflix Recommendations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 2: General AI -->
+            <div class="perspective uniform-card-height">
+                <div class="card-inner" onclick="this.classList.toggle('flipped')">
+                    <div class="card-front bg-amber-500 text-white">
+                        <span class="text-6xl mb-4">🧠</span>
+                        <h3 class="text-2xl font-bold">General AI (AGI)</h3>
+                        <p class="text-sm opacity-90 mt-4 px-2">Human-level intelligence. Can learn any task a human can.</p>
+                        <span class="mt-4 bg-amber-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Status: Theoretical</span>
+                    </div>
+                    <div class="card-back bg-amber-700 text-white">
+                        <h4 class="text-xl font-bold mb-4">Conceptual Reality</h4>
+                        <p class="text-base px-6 text-center italic">Currently, this does not exist. It is the long-term goal of AI researchers to create broad reasoning.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Card 3: Super AI -->
+            <div class="perspective uniform-card-height">
+                <div class="card-inner" onclick="this.classList.toggle('flipped')">
+                    <div class="card-front bg-rose-600 text-white">
+                        <span class="text-6xl mb-4">⚡</span>
+                        <h3 class="text-2xl font-bold">Super AI (ASI)</h3>
+                        <p class="text-sm opacity-90 mt-4 px-2">Exceeds human intelligence in all aspects. Self-aware and improving.</p>
+                        <span class="mt-4 bg-rose-800 px-3 py-1 rounded-full text-xs font-bold uppercase">Status: Hypothetical</span>
+                    </div>
+                    <div class="card-back bg-rose-800 text-white">
+                        <h4 class="text-xl font-bold mb-4">Future Speculation</h4>
+                        <p class="text-base px-6 text-center">Often seen in Sci-Fi. Intelligence that could solve problems humans cannot even grasp.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: By Functionality -->
+        <h2 class="text-2xl font-bold text-purple-900 mb-6 border-b-4 border-purple-500 pb-2">Category 2: By Functionality</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            <!-- Reactive -->
+            <div class="perspective uniform-card-height">
+                <div class="card-inner" onclick="this.classList.toggle('flipped')">
+                    <div class="card-front bg-purple-600 text-white">
+                        <span class="text-5xl mb-3">🕹️</span>
+                        <h3 class="text-xl font-bold">Reactive Machines</h3>
+                        <p class="text-sm mt-3 opacity-90">No memory. Only reacts to current inputs.</p>
+                    </div>
+                    <div class="card-back bg-purple-800 text-white p-4">
+                        <p class="text-base"><strong>Example: IBM Deep Blue</strong></p>
+                        <p class="text-sm mt-2">Played chess by analyzing the current board, without using memory of past games.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Limited Memory -->
+            <div class="perspective uniform-card-height">
+                <div class="card-inner" onclick="this.classList.toggle('flipped')">
+                    <div class="card-front bg-indigo-600 text-white">
+                        <span class="text-5xl mb-3">💾</span>
+                        <h3 class="text-xl font-bold">Limited Memory</h3>
+                        <p class="text-sm mt-3 opacity-90">Uses past data for short-term decisions.</p>
+                    </div>
+                    <div class="card-back bg-indigo-800 text-white p-4">
+                        <p class="text-base"><strong>Example: Self-Driving Cars</strong></p>
+                        <p class="text-sm mt-2">Remembers the speed and direction of nearby cars to navigate safely.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Theory of Mind -->
+            <div class="perspective uniform-card-height">
+                <div class="card-inner" onclick="this.classList.toggle('flipped')">
+                    <div class="card-front bg-pink-600 text-white">
+                        <span class="text-5xl mb-3">🎭</span>
+                        <h3 class="text-xl font-bold text-center">Theory of Mind</h3>
+                        <p class="text-sm mt-3 opacity-90">Understands human emotions and intentions.</p>
+                    </div>
+                    <div class="card-back bg-pink-800 text-white p-4">
+                        <p class="text-base font-bold">In Development</p>
+                        <p class="text-sm mt-2">Future social robots that can sense and respond to your feelings or state of mind.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Self-Aware -->
+            <div class="perspective uniform-card-height">
+                <div class="card-inner" onclick="this.classList.toggle('flipped')">
+                    <div class="card-front bg-emerald-600 text-white">
+                        <span class="text-5xl mb-3">👁️</span>
+                        <h3 class="text-xl font-bold">Self-Aware</h3>
+                        <p class="text-sm mt-3 opacity-90">Has consciousness and its own internal state.</p>
+                    </div>
+                    <div class="card-back bg-emerald-800 text-white p-4">
+                        <p class="text-base font-bold">Future Tech</p>
+                        <p class="text-sm mt-2 italic">The ultimate milestone: AI that "knows" it exists as an individual entity.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section: Application Domains -->
+        <h2 class="text-2xl font-bold text-gray-900 mb-6 border-b-4 border-gray-800 pb-2">Category 3: Application Domains</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Machine Learning -->
+            <div class="bg-green-600 text-white p-8 rounded-xl shadow-lg flex flex-col items-center text-center uniform-card-height justify-center">
+                <span class="text-6xl mb-4">📊</span>
+                <h3 class="text-2xl font-bold">Machine Learning</h3>
+                <p class="text-sm opacity-90 mt-2">Systems that learn patterns from data automatically.</p>
+                <p class="mt-6 text-xs font-bold bg-green-800 px-3 py-1 rounded">TOOLS: Scikit-learn, PyTorch</p>
+            </div>
+            <!-- NLP -->
+            <div class="bg-yellow-500 text-white p-8 rounded-xl shadow-lg flex flex-col items-center text-center uniform-card-height justify-center">
+                <span class="text-6xl mb-4">🗣️</span>
+                <h3 class="text-2xl font-bold">NLP</h3>
+                <p class="text-sm opacity-90 mt-2">Programs that read, hear, and generate human language.</p>
+                <p class="mt-6 text-xs font-bold bg-yellow-700 px-3 py-1 rounded">TOOLS: Google Translate, Grammarly</p>
+            </div>
+            <!-- Computer Vision -->
+            <div class="bg-red-600 text-white p-8 rounded-xl shadow-lg flex flex-col items-center text-center uniform-card-height justify-center">
+                <span class="text-6xl mb-4">📸</span>
+                <h3 class="text-2xl font-bold">Computer Vision</h3>
+                <p class="text-sm opacity-90 mt-2">Technology that identifies objects in images or video.</p>
+                <p class="mt-6 text-xs font-bold bg-red-800 px-3 py-1 rounded">TOOLS: FaceID, Google Lens</p>
+            </div>
+            <!-- Generative AI -->
+            <div class="bg-purple-600 text-white p-8 rounded-xl shadow-lg flex flex-col items-center text-center uniform-card-height justify-center">
+                <span class="text-6xl mb-4">🎨</span>
+                <h3 class="text-2xl font-bold">Generative AI</h3>
+                <p class="text-sm opacity-90 mt-2">AI that generates new text, code, images, or music.</p>
+                <p class="mt-6 text-xs font-bold bg-purple-800 px-3 py-1 rounded">TOOLS: ChatGPT, DALL-E 3</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-20 text-center text-gray-500 text-sm border-t border-gray-200 pt-8">
+        <p class="font-bold">Interactive Training Material for Teachers</p>
+        <p>A non-technical introduction to the origins and types of AI.</p>
+    </footer>
+</body>
+</html>
